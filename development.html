@@ -1,0 +1,228 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Coming Soon | Developer</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link rel="stylesheet" href="S1.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --neon-orange: #ff6432;
+            --glass: rgba(255, 255, 255, 0.1);
+            --dark: #0a0a0a;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Inter', sans-serif;
+            background-color: var(--dark);
+            color: white;
+            overflow: hidden;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* ===== BACKGROUND & PARTICLES ===== */
+        #particle-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        /* ===== HEADER / TITLE ===== */
+        .header h1 {
+            font-size: 4rem;
+            letter-spacing: 10px;
+            cursor: pointer;
+            text-shadow: 0 0 20px var(--neon-orange);
+        }
+
+        .header h1 span {
+            display: inline-block;
+            transition: transform 0.3s ease;
+        }
+
+        .header h1:hover span {
+            animation: jumpLetter 0.5s ease forwards;
+            animation-delay: calc(var(--i) * 0.05s);
+        }
+
+        @keyframes jumpLetter {
+            0%, 100% { transform: translateY(0) scale(1); color: white; }
+            50% { transform: translateY(-20px) scale(1.2); color: var(--neon-orange); }
+        }
+
+        /* ===== CONTENT SECTION ===== */
+        .coming-soon-container {
+            text-align: center;
+            backdrop-filter: blur(10px);
+            background: var(--glass);
+            padding: 3rem;
+            border-radius: 20px;
+            border: 1px solid rgba(255, 100, 50, 0.3);
+            box-shadow: 0 0 40px rgba(0, 0, 0, 0.5);
+            max-width: 600px;
+            z-index: 10;
+        }
+
+        .coming-soon-container h2 {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            color: var(--neon-orange);
+            text-transform: uppercase;
+        }
+
+        .coming-soon-container p {
+            opacity: 0.8;
+            line-height: 1.6;
+            margin-bottom: 2rem;
+        }
+
+        /* Simple Pulse Effect */
+        .pulse {
+            animation: pulse-animation 2s infinite;
+        }
+
+        @keyframes pulse-animation {
+            0% { opacity: 1; }
+            50% { opacity: 0.4; }
+            100% { opacity: 1; }
+        }
+
+        .whatsapp-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: var(--neon-orange);
+            color: white;
+            padding: 12px 25px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .whatsapp-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 20px var(--neon-orange);
+        }
+    </style>
+</head>
+
+<body>
+    <canvas id="particle-canvas"></canvas>
+
+    <header class="header">
+        <h1 id="dev-title">
+            <span style="--i: 0">T</span>
+            <span style="--i: 1">G</span>
+            <span style="--i: 2">R</span>
+            <span style="--i: 3">&nbsp;</span>
+            <span style="--i: 4">P</span>
+            <span style="--i: 5">R</span>
+            <span style="--i: 6">O</span>
+            <span style="--i: 7">J</span>
+            <span style="--i: 8">E</span>
+            <span style="--i: 9">C</span>
+            <span style="--i: 10">T</span>
+        </h1>
+    </header>
+
+    <section class="coming-soon-container">
+        <h2 class="pulse">Coming Soon</h2>
+        <p>
+            I'm working on something big! New C++, C# projects and advanced web tools are under development. 
+            Stay tuned for the launch.
+        </p>
+
+        <a href="https://wa.me/212620368727" target="_blank" class="whatsapp-btn">
+            <i class="fab fa-whatsapp"></i> Get Notified on WhatsApp
+        </a>
+    </section>
+
+    <footer style="position: absolute; bottom: 20px; opacity: 0.5; font-size: 0.8rem;">
+        © 2026 iShowTGR TV – All Rights Reserved
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            initParticles();
+        });
+
+        function initParticles() {
+            const canvas = document.getElementById('particle-canvas');
+            const ctx = canvas.getContext('2d');
+            let particles = [];
+            const particleCount = 80;
+
+            function resizeCanvas() {
+                canvas.width = window.innerWidth;
+                canvas.height = window.innerHeight;
+            }
+
+            function createParticles() {
+                particles = [];
+                for (let i = 0; i < particleCount; i++) {
+                    particles.push({
+                        x: Math.random() * canvas.width,
+                        y: Math.random() * canvas.height,
+                        size: Math.random() * 2 + 1,
+                        speedX: Math.random() * 1 - 0.5,
+                        speedY: Math.random() * 1 - 0.5,
+                        color: `rgba(255, 100, 50, ${Math.random() * 0.5 + 0.2})`
+                    });
+                }
+            }
+
+            function animateParticles() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                for (let i = 0; i < particles.length; i++) {
+                    particles[i].x += particles[i].speedX;
+                    particles[i].y += particles[i].speedY;
+
+                    if (particles[i].x < 0 || particles[i].x > canvas.width) particles[i].speedX *= -1;
+                    if (particles[i].y < 0 || particles[i].y > canvas.height) particles[i].speedY *= -1;
+
+                    ctx.beginPath();
+                    ctx.arc(particles[i].x, particles[i].y, particles[i].size, 0, Math.PI * 2);
+                    ctx.fillStyle = particles[i].color;
+                    ctx.fill();
+
+                    // Connect lines
+                    for (let j = i + 1; j < particles.length; j++) {
+                        const dx = particles[i].x - particles[j].x;
+                        const dy = particles[i].y - particles[j].y;
+                        const dist = Math.sqrt(dx*dx + dy*dy);
+                        if(dist < 120) {
+                            ctx.strokeStyle = `rgba(255, 100, 50, ${0.1 * (1 - dist/120)})`;
+                            ctx.lineWidth = 0.5;
+                            ctx.beginPath();
+                            ctx.moveTo(particles[i].x, particles[i].y);
+                            ctx.lineTo(particles[j].x, particles[j].y);
+                            ctx.stroke();
+                        }
+                    }
+                }
+                requestAnimationFrame(animateParticles);
+            }
+
+            window.addEventListener('resize', resizeCanvas);
+            resizeCanvas();
+            createParticles();
+            animateParticles();
+        }
+    </script>
+</body>
+</html>

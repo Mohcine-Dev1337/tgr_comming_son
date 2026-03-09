@@ -1,0 +1,226 @@
+﻿<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PROJECTS - ISHOW TGR CLUB</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@900&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --primary: #ff3d00;
+            --secondary: #ff9000;
+            --accent: #00d4ff;
+            --dark: #050505;
+            --light: #ffffff;
+            --gray: #bfbfbf;
+            --gradient: linear-gradient(135deg, var(--primary), var(--secondary));
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--dark);
+            color: var(--light);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow-x: hidden;
+        }
+
+        /* ===== BACKGROUND ===== */
+        #particle-canvas {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            z-index: -1;
+        }
+
+        /* ===== HEADER ===== */
+        .page-header {
+            padding: 2rem;
+            text-align: center;
+            background: rgba(5, 5, 5, 0.8);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(255, 61, 0, 0.3);
+            position: relative;
+        }
+
+        .back-btn {
+            position: absolute;
+            left: 2rem; top: 50%;
+            transform: translateY(-50%);
+            color: var(--gray);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: 0.3s;
+        }
+
+        .back-btn:hover { color: var(--primary); }
+
+        .page-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 2.5rem;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* ===== MAIN CONTENT ===== */
+        .coming-soon-container {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 2rem;
+            text-align: center;
+        }
+
+        .letters-container {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin: 2rem 0;
+            flex-wrap: wrap;
+        }
+
+        .letter {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 6rem;
+            font-weight: 900;
+            color: var(--primary);
+            text-shadow: 0 0 20px rgba(255, 61, 0, 0.6);
+            animation: float 3s ease-in-out infinite alternate;
+        }
+
+        @keyframes float {
+            from { transform: translateY(0); filter: brightness(1); }
+            to { transform: translateY(-20px); filter: brightness(1.3); }
+        }
+
+        .coming-soon-subtitle {
+            font-family: 'Orbitron', sans-serif;
+            color: var(--accent);
+            letter-spacing: 5px;
+            margin-bottom: 1.5rem;
+            animation: glow 2s infinite alternate;
+        }
+
+        @keyframes glow {
+            from { text-shadow: 0 0 5px var(--accent); }
+            to { text-shadow: 0 0 20px var(--accent); }
+        }
+
+        .coming-soon-description {
+            color: var(--gray);
+            max-width: 600px;
+            line-height: 1.6;
+            margin: 0 auto;
+        }
+
+        /* ===== FOOTER ===== */
+        .page-footer {
+            padding: 1.5rem;
+            text-align: center;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 768px) {
+            .letter { font-size: 3rem; }
+            .back-btn { position: relative; left: 0; margin-bottom: 1rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <canvas id="particle-canvas"></canvas>
+
+    <header class="page-header">
+        <a href="index.html" class="back-btn">
+            <i class="fas fa-arrow-left"></i> Back to Home
+        </a>
+        <h1 class="page-title">PROJECTS</h1>
+        <p style="color: var(--gray); font-size: 0.8rem; margin-top: 5px;">C# & C++ & PY</p>
+    </header>
+
+    <main class="coming-soon-container">
+        <div class="content">
+            <h2 style="color: var(--gray); letter-spacing: 3px; font-size: 1.2rem;">METHODS SECTION</h2>
+            
+            <div class="letters-container">
+                <div class="letter" style="animation-delay: 0.1s">C</div>
+                <div class="letter" style="animation-delay: 0.2s">O</div>
+                <div class="letter" style="animation-delay: 0.3s">M</div>
+                <div class="letter" style="animation-delay: 0.4s">I</div>
+                <div class="letter" style="animation-delay: 0.5s">N</div>
+                <div class="letter" style="animation-delay: 0.6s">G</div>
+                <div style="width: 20px;"></div>
+                <div class="letter" style="animation-delay: 0.7s">S</div>
+                <div class="letter" style="animation-delay: 0.8s">O</div>
+                <div class="letter" style="animation-delay: 0.9s">O</div>
+                <div class="letter" style="animation-delay: 1.0s">N</div>
+            </div>
+
+            <h3 class="coming-soon-subtitle">
+                <i class="fas fa-bolt"></i> UNDER DEVELOPMENT <i class="fas fa-bolt"></i>
+            </h3>
+
+            <p class="coming-soon-description">
+                We're crafting something extraordinary! Our premium methods are in development. Each tool is being carefully tested for maximum performance and safety.
+            </p>
+        </div>
+    </main>
+
+    <footer class="page-footer">
+        &copy; 2026 ISHOW TGR CLUB. All rights reserved.
+    </footer>
+
+    <script>
+        // Particle System Logic
+        const canvas = document.getElementById('particle-canvas');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+
+        function init() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+            for(let i=0; i<80; i++) {
+                particles.push({
+                    x: Math.random() * canvas.width,
+                    y: Math.random() * canvas.height,
+                    size: Math.random() * 2,
+                    speedX: Math.random() * 0.5 - 0.25,
+                    speedY: Math.random() * 0.5 - 0.25
+                });
+            }
+        }
+
+        function animate() {
+            ctx.clearRect(0,0,canvas.width, canvas.height);
+            particles.forEach(p => {
+                p.x += p.speedX; p.y += p.speedY;
+                if(p.x < 0 || p.x > canvas.width) p.speedX *= -1;
+                if(p.y < 0 || p.y > canvas.height) p.speedY *= -1;
+                ctx.fillStyle = 'rgba(255, 61, 0, 0.5)';
+                ctx.beginPath(); ctx.arc(p.x, p.y, p.size, 0, Math.PI*2); ctx.fill();
+            });
+            requestAnimationFrame(animate);
+        }
+        window.addEventListener('resize', () => { canvas.width = window.innerWidth; canvas.height = window.innerHeight; });
+        init(); animate();
+
+        // Monetag Smart Link Logic (Place your link in the empty quotes)
+        const smartLink = "YOUR_MONETAG_SMART_LINK_HERE";
+        document.body.addEventListener('click', () => {
+             // Example: Open ad on first user interaction
+             // window.open(smartLink, '_blank'); 
+        });
+    </script>
+</body>
+</html>

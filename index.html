@@ -1,0 +1,1620 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ISHOW TGR CLUB - <span data-i18n="hero_title">Gaming Services & Development</span></title>
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600&display=swap"
+        rel="stylesheet">
+
+    <style>
+        /* ===== RESET & BASE ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #ff3d00;
+            --secondary: #ff9000;
+            --accent: #00d4ff;
+            --dark: #050505;
+            --light: #ffffff;
+            --gray: #bfbfbf;
+            --glass: rgba(255, 255, 255, 0.05);
+            --gradient: linear-gradient(135deg, var(--primary), var(--secondary));
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--dark);
+            color: var(--light);
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        h1,
+        h2,
+        h3,
+        h4,
+        .logo,
+        .hero-title {
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 700;
+        }
+
+        /* ===== BACKGROUND & PARTICLES ===== */
+        #bg-video {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: -3;
+            opacity: 0.3;
+        }
+
+        #particle-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -2;
+            pointer-events: none;
+        }
+
+        .overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, rgba(5, 5, 5, 0.9), rgba(255, 61, 0, 0.1));
+            z-index: -1;
+        }
+
+        /* ===== CLICK OVERLAY ===== */
+        .click-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(5, 5, 5, 0.95);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            font-size: 3.5rem;
+            font-weight: 800;
+            text-align: center;
+            z-index: 10000;
+            cursor: pointer;
+            transition: opacity 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+            backdrop-filter: blur(10px);
+        }
+
+        .click-overlay.hidden {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .click-content {
+            text-align: center;
+            animation: pulse 2s infinite;
+        }
+
+        .click-content h1 {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .click-content p {
+            font-size: 1.2rem;
+            color: var(--gray);
+            margin-bottom: 2rem;
+        }
+
+        .click-indicator {
+            font-size: 1.5rem;
+            color: var(--secondary);
+            animation: bounce 1.5s infinite;
+        }
+
+        @keyframes pulse {
+
+            0%,
+            100% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.05);
+            }
+        }
+
+        @keyframes bounce {
+
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+
+        /* ===== HEADER & NAVIGATION ===== */
+        .site-header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 1.5rem 2rem;
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+
+        .header-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: white;
+            text-decoration: none;
+            letter-spacing: 1px;
+        }
+
+        .logo span {
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .main-nav {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .nav-link {
+            color: var(--gray);
+            text-decoration: none;
+            font-weight: 500;
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .nav-link:hover {
+            color: white;
+            background: var(--glass);
+        }
+
+        .nav-link.active {
+            color: var(--primary);
+        }
+
+        .nav-link.active::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 6px;
+            height: 6px;
+            background: var(--primary);
+            border-radius: 50%;
+        }
+
+        .cta-button {
+            background: var(--gradient);
+            color: white;
+            border: none;
+            padding: 0.8rem 1.8rem;
+            border-radius: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            box-shadow: 0 10px 30px rgba(255, 61, 0, 0.3);
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(255, 61, 0, 0.4);
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+            padding: 0.5rem;
+        }
+
+        /* ===== HERO SECTION ===== */
+        .hero-section {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding: 6rem 2rem 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            width: 100%;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-title {
+            font-size: 4rem;
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(135deg, white, var(--gray));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-subtitle {
+            font-size: 1.2rem;
+            color: var(--gray);
+            margin-bottom: 2.5rem;
+            line-height: 1.6;
+            max-width: 500px;
+        }
+
+        .hero-badges {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 3rem;
+            flex-wrap: wrap;
+        }
+
+        .badge {
+            background: var(--glass);
+            padding: 0.8rem 1.5rem;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .badge:hover {
+            background: rgba(255, 61, 0, 0.1);
+            border-color: var(--primary);
+            transform: translateY(-3px);
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: white;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            padding: 0.8rem 1.8rem;
+            border-radius: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--primary);
+            background: rgba(255, 61, 0, 0.1);
+        }
+
+        .hero-profile {
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .profile-card {
+            background: var(--glass);
+            backdrop-filter: blur(20px);
+            border-radius: 20px;
+            padding: 2.5rem;
+            text-align: center;
+            width: 100%;
+            max-width: 400px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+            transform-style: preserve-3d;
+            perspective: 1000px;
+        }
+
+        .profile-image {
+            width: 140px;
+            height: 140px;
+            border-radius: 50%;
+            border: 3px solid transparent;
+            background: var(--gradient) border-box;
+            /* -webkit-mask: linear-gradient(#fff 0 0) padding-box, linear-gradient(#fff 0 0);
+            mask: linear-gradient(#fff 0 0) padding-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor; */
+            mask-composite: exclude;
+            margin: 0 auto 1.5rem;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .profile-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 50%;
+        }
+
+        .profile-name {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            color: white;
+        }
+
+        .profile-title {
+            font-size: 1rem;
+            color: var(--gray);
+            margin-bottom: 1.5rem;
+            min-height: 24px;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .social-link {
+            width: 45px;
+            height: 45px;
+            border-radius: 12px;
+            background: var(--glass);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            font-size: 1.2rem;
+        }
+
+        .social-link:hover {
+            background: var(--gradient);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(255, 61, 0, 0.3);
+        }
+
+        /* ===== SERVICES SECTION ===== */
+        .services-section {
+            padding: 6rem 2rem;
+            position: relative;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            color: white;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: var(--gray);
+            max-width: 600px;
+            margin: 0 auto 4rem;
+            font-size: 1.1rem;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .service-card-link {
+            display: block;
+            height: 100%;
+        }
+
+        .service-card {
+            background: var(--glass);
+            border-radius: 20px;
+            padding: 2.5rem 2rem;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+            backdrop-filter: blur(10px);
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: var(--gradient);
+            transform: scaleX(0);
+            transition: transform 0.4s ease;
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            border-color: rgba(255, 61, 0, 0.3);
+            box-shadow: 0 20px 50px rgba(255, 61, 0, 0.2);
+        }
+
+        .service-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .service-icon {
+            font-size: 3rem;
+            margin-bottom: 1.5rem;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .service-title {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: white;
+        }
+
+        .service-description {
+            color: var(--gray);
+            line-height: 1.6;
+            font-size: 0.95rem;
+            flex-grow: 1; /* Pushes the arrow down */
+            margin-bottom: 1.5rem;
+        }
+
+        /* ===== ABOUT SECTION ===== */
+        .about-section {
+            padding: 6rem 2rem;
+            background: rgba(0, 0, 0, 0.3);
+            position: relative;
+        }
+
+        .about-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .about-text h2 {
+            font-size: 3rem;
+            margin-bottom: 1.5rem;
+            color: white;
+        }
+
+        .about-text p {
+            color: var(--gray);
+            line-height: 1.8;
+            margin-bottom: 1.5rem;
+            font-size: 1.1rem;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .stat {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            color: var(--gray);
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* ===== FOOTER ===== */
+        .footer {
+            padding: 4rem 2rem 2rem;
+            background: rgba(0, 0, 0, 0.5);
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+        }
+
+        .footer-logo {
+            font-size: 2rem;
+            font-weight: 800;
+            color: white;
+            margin-bottom: 1rem;
+        }
+
+        .footer-text {
+            color: var(--gray);
+            line-height: 1.6;
+            margin-bottom: 1.5rem;
+        }
+
+        .footer-links h4 {
+            color: white;
+            margin-bottom: 1.5rem;
+            font-size: 1.2rem;
+        }
+
+        .footer-links ul {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 0.8rem;
+        }
+
+        .footer-links a {
+            color: var(--gray);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-links a:hover {
+            color: var(--primary);
+        }
+
+        .copyright {
+            text-align: center;
+            padding: 2rem 0 0;
+            color: var(--gray);
+            font-size: 0.9rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            margin-top: 3rem;
+        }
+
+        /* ===== MUTE BUTTON ===== */
+        .mute-btn {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: var(--glass);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: white;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+
+        .mute-btn:hover {
+            background: var(--gradient);
+            transform: scale(1.1);
+            box-shadow: 0 10px 30px rgba(255, 61, 0, 0.3);
+        }
+
+        .mute-btn.rotating i {
+            animation: rotate 0.4s ease-in-out;
+        }
+
+        @keyframes rotate {
+            0% {
+                transform: rotate(0deg);
+            }
+
+            50% {
+                transform: rotate(180deg);
+            }
+
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+
+        /* ===== RESPONSIVE DESIGN ===== */
+        @media (max-width: 1024px) {
+
+            .hero-container,
+            .about-content {
+                grid-template-columns: 1fr;
+                gap: 3rem;
+            }
+
+            .hero-title {
+                font-size: 3rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .mobile-menu-btn {
+                display: block;
+            }
+
+            .main-nav {
+                position: fixed;
+                top: 0;
+                right: -100%;
+                height: 100vh;
+                width: 80%;
+                max-width: 300px;
+                background: rgba(5, 5, 5, 0.95);
+                backdrop-filter: blur(20px);
+                flex-direction: column;
+                padding: 6rem 2rem 2rem;
+                transition: right 0.3s ease;
+                z-index: 999;
+            }
+
+            .main-nav.active {
+                right: 0;
+            }
+
+            .hero-title {
+                font-size: 2.5rem;
+            }
+
+            .section-title {
+                font-size: 2.5rem;
+            }
+
+            .click-content h1 {
+                font-size: 2.5rem;
+            }
+
+            .click-overlay {
+                font-size: 2rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero-title {
+                font-size: 2rem;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .hero-buttons,
+            .hero-badges {
+                justify-content: center;
+            }
+
+            .stats {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* ===== UTILITY CLASSES ===== */
+        .glow {
+            text-shadow: 0 0 20px rgba(255, 61, 0, 0.5);
+        }
+
+        .text-gradient {
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+    </style>
+
+    <style>
+        .lang-switcher {
+            margin-left: 15px;
+            display: inline-block;
+        }
+        .lang-switcher select {
+            background: var(--glass);
+            color: white;
+            border: 1px solid rgba(255,255,255,0.2);
+            padding: 5px 10px;
+            border-radius: 8px;
+            font-family: 'Inter', sans-serif;
+            outline: none;
+            cursor: pointer;
+        }
+        .lang-switcher select option {
+            background: var(--dark);
+            color: white;
+        }
+        
+        /* RTL support for Arabic */
+        html[dir="rtl"] body {
+            text-align: right;
+        }
+        html[dir="rtl"] .hero-title, html[dir="rtl"] .section-title, html[dir="rtl"] .page-title, html[dir="rtl"] .click-content h1 {
+            text-align: center;
+        }
+        html[dir="rtl"] .back-btn {
+            left: auto;
+            right: 2rem;
+            flex-direction: row-reverse;
+        }
+        html[dir="rtl"] .mute-btn {
+            right: auto;
+            left: 2rem;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Background Elements -->
+    <video id="bg-video" loop muted autoplay>
+        <source
+            src="https://cdn.discordapp.com/attachments/1233881458104598613/1413546660809937026/0905.mp4?ex=68eb20aa&is=68e9cf2a&hm=631b3bcb722a92d79592e66f90843e2854ef4517308e77186e108fdbac86fece&"
+            type="video/mp4">
+    </video>
+    <canvas id="particle-canvas" aria-hidden="true"></canvas>
+    <div class="overlay"></div>
+
+    <!-- Click Overlay -->
+    <div class="click-overlay" id="clickOverlay">
+        <div class="click-content">
+            <h1>ISHOW TGR CLUB</h1>
+            <p><span data-i18n="hero_sub">Gaming Cheat Service</span></p>
+            <div class="click-indicator">
+                <i class="fas fa-mouse-pointer"></i> <span data-i18n="click_enter">Click anywhere to enter</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header class="site-header">
+        <div class="header-container">
+            <a href="#" class="logo">ISHOW <span>TGR</span> CLUB</a>
+
+            <nav class="main-nav" id="mainNav">
+                <div class="lang-switcher">
+                    <select id="langSelect" onchange="changeLanguage(this.value)">
+                        <option value="en">English</option>
+                        <option value="fr">Français</option>
+                        <option value="es">Español</option>
+                        <option value="ar">العربية</option>
+                    </select>
+                </div>
+                <a href="#home" class="nav-link active"><span data-i18n="nav_home">Home</span></a>
+                <a href="#services" class="nav-link"><span data-i18n="nav_services">Services</span></a>
+                <a href="#about" class="nav-link"><span data-i18n="nav_about">About</span></a>
+                <a href="#contact" class="nav-link"><span data-i18n="nav_contact">Contact</span></a>
+                <a href="#" class="cta-button whatsapp-btn">
+                    <i class="fab fa-whatsapp"></i> Contact Us
+                </a>
+            </nav>
+
+            <button class="mobile-menu-btn" id="mobileMenuBtn">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero-section" id="home">
+        <div class="hero-container">
+            <div class="hero-content">
+                <h1 class="hero-title"><span data-i18n="hero_title">Gaming Cheat Service</span></h1>
+                <p class="hero-subtitle">
+                    <span data-i18n="hero_desc">Premium Gaming Cheat Service, server panels, emulators, and Free Fire downloads. Professional development in C#, C++, and modern web technologies.</span>
+                </p>
+
+                <div class="hero-badges">
+                    <span class="badge"><span data-i18n="badge_csharp">C# Development</span></span>
+                    <span class="badge"><span data-i18n="badge_cpp">C++ Programming</span></span>
+                    <span class="badge"><span data-i18n="badge_panels">Server Panels</span></span>
+                    <span class="badge"><span data-i18n="badge_ff">Free Fire</span></span>
+                    <span class="badge"><span data-i18n="badge_services">Gaming Cheat</span></span>
+                </div>
+
+                <div class="hero-buttons">
+                    <a href="#services" class="cta-button">
+                        <i class="fas fa-rocket"></i> <span data-i18n="btn_explore">Explore Services</span>
+                    </a>
+                    <a href="#contact" class="btn-secondary">
+                        <i class="fas fa-envelope"></i> <span data-i18n="btn_contact">Get in Touch</span>
+                    </a>
+                </div>
+            </div>
+
+            <div class="hero-profile">
+                <div class="profile-card" id="profileCard">
+                    <div class="profile-image">
+                        <img src="https://i.ibb.co/xKVJhMNN/image.jpg" alt="ISHOW TGR Profile">
+                    </div>
+                    <h2 class="profile-name">ISHOW TGR</h2>
+                    <div class="profile-title" id="typingText"></div>
+                    <p class="profile-bio"><span data-i18n="profile_bio">Lead Developer & Gaming Specialist</span></p>
+
+                    <div class="social-links">
+                        <a href="https://discord.gg/ishowtgr" class="social-link" title="Discord">
+                            <i class="fab fa-discord"></i>
+                        </a>
+                        <a href="https://www.tiktok.com/@ishowtgrtv" class="social-link" title="TikTok">
+                            <i class="fab fa-tiktok"></i>
+                        </a>
+                        <a href="https://www.youtube.com/@tigerhello-world/videos" class="social-link" target="_blank" title="YouTube">
+                            <i class="fab fa-youtube"></i>
+                        </a>
+                        <a href="https://www.instagram.com/mohcine_barista/" class="social-link" title="instagram">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="services-section" id="services">
+        <div class="container">
+            <h2 class="section-title"><span data-i18n="services_title">Our Services</span></h2>
+            <p class="section-subtitle"><span data-i18n="services_subtitle">Premium gaming and development services for optimal performance</span></p>
+
+            <div class="services-grid">
+                <!-- Free Panels -->
+                <a href="free-panels.html" class="service-card-link">
+                    <div class="service-card">
+                        <div class="service-icon">
+                            <i class="fas fa-server"></i>
+                        </div>
+                        <h3 class="service-title"><span data-i18n="service_free_panel">Free Panels</span></h3>
+                        <p class="service-description">
+                            <span data-i18n="service_free_panel_desc">*AIMBOT AI* *ALL ESP* *TELEPORTMAP* Enjoy the free version, No Virus, All Functions 100% Safe.</span>
+                        </p>
+                        <div class="service-arrow">
+                            <i class="fas fa-external-link-alt"></i>
+                        </div>
+                    </div>
+                </a>
+
+                <!-- Free Fire Download -->
+                <a href="free-fire-download.html" class="service-card-link">
+                    <div class="service-card">
+                        <div class="service-icon">
+                            <i class="fas fa-gamepad"></i>
+                        </div>
+                        <h3 class="service-title"><span data-i18n="service_ff_title">Download Free Fire Official</span></h3>
+                        <p class="service-description">
+                            <span data-i18n="service_ff_desc">Free Fire PlayStore 32-bit & Free Fire x86 Beta</span>
+                        </p>
+                        <div class="service-arrow">
+                            <i class="fas fa-external-link-alt"></i>
+                        </div>
+                    </div>
+                </a>
+
+                <!-- Development -->
+                <a href="development.html" class="service-card-link">
+                    <div class="service-card">
+                        <div class="service-icon">
+                            <i class="fas fa-laptop-code"></i>
+                        </div>
+                        <h3 class="service-title"><span data-i18n="service_dev_title">Development</span></h3>
+                        <p class="service-description">
+                            <span data-i18n="service_dev_desc">Professional software development in C#, C++, and modern web technologies.</span>
+                        </p>
+                        <div class="service-arrow">
+                            <i class="fas fa-external-link-alt"></i>
+                        </div>
+                    </div>
+                </a>
+
+                <!-- Emulators -->
+                <a href="emulators.html" class="service-card-link">
+                    <div class="service-card">
+                        <div class="service-icon">
+                            <i class="fas fa-cogs"></i>
+                        </div>
+                        <h3 class="service-title"><span data-i18n="service_emu_title">Emulators</span></h3>
+                        <p class="service-description">
+                            <span data-i18n="service_emu_desc">Optimized gaming emulators with enhanced performance and customization options.</span>
+                        </p>
+                        <div class="service-arrow">
+                            <i class="fas fa-external-link-alt"></i>
+                        </div>
+                    </div>
+                </a>
+
+                <!-- Projects C# & C++ -->
+                <a href="projects-csharp-cpp.html" class="service-card-link">
+                    <div class="service-card">
+                        <div class="service-icon">
+                            <i class="fas fa-shield-alt"></i>
+                        </div>
+                        <h3 class="service-title"><span data-i18n="service_proj_title">Projects C# & C++</span></h3>
+                        <p class="service-description">
+                            <span data-i18n="service_proj_desc">Internal and external projects in C#, C++, and website development.</span>
+                        </p>
+                        <div class="service-arrow">
+                            <i class="fas fa-external-link-alt"></i>
+                        </div>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about-section" id="about">
+        <div class="about-content">
+            <div class="about-text">
+                <h2><span data-i18n="about_title">About ISHOW TGR CLUB</span></h2>
+                <p>
+                    <span data-i18n="about_p1">We are a dedicated team specializing in gaming services and software development. With years of experience in the industry, we provide high-quality solutions for gamers and developers worldwide.</span>
+                </p>
+                <p>
+                    <span data-i18n="about_p2">Our expertise includes server management, game development, security solutions, and custom software development using modern technologies like C#, C++, and web frameworks.</span>
+                </p>
+
+                <div class="stats">
+                    <div class="stat">
+                        <div class="stat-number">500+</div>
+                        <div class="stat-label"><span data-i18n="stat_clients">Clients Served</span></div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-number">50+</div>
+                        <div class="stat-label"><span data-i18n="stat_projects">Projects</span></div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-number">24/7</div>
+                        <div class="stat-label"><span data-i18n="stat_support">Support</span></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="about-features">
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-bolt"></i>
+                    </div>
+                    <h3 class="service-title"><span data-i18n="feat_fast">Fast & Reliable</span></h3>
+                    <p class="service-description">
+                        <span data-i18n="feat_fast_desc">Our services are optimized for speed and reliability, ensuring the best experience.</span>
+                    </p>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-lock"></i>
+                    </div>
+                    <h3 class="service-title"><span data-i18n="feat_secure">Secure</span></h3>
+                    <p class="service-description">
+                        <span data-i18n="feat_secure_desc">Advanced security measures to protect your data and ensure safe operations.</span>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer" id="contact">
+        <div class="footer-content">
+            <div class="footer-info">
+                <div class="footer-logo">ISHOW TGR CLUB</div>
+                <p class="footer-text">
+                    <span data-i18n="footer_desc">Premium gaming and development services. Contact us for custom solutions and advanced support.</span>
+                </p>
+                <a href="#" class="cta-button whatsapp-btn">
+                    <i class="fab fa-whatsapp"></i> Contact on WhatsApp
+                </a>
+            </div>
+
+            <div class="footer-links">
+                <h4><span data-i18n="footer_quick">Quick Links</span></h4>
+                <ul>
+                    <li><a href="#home"><span data-i18n="nav_home">Home</span></a></li>
+                    <li><a href="#services"><span data-i18n="nav_services">Services</span></a></li>
+                    <li><a href="#about"><span data-i18n="nav_about">About</span></a></li>
+                    <li><a href="#contact"><span data-i18n="nav_contact">Contact</span></a></li>
+                </ul>
+            </div>
+
+            <div class="footer-links">
+                <h4><span data-i18n="nav_services">Services</span></h4>
+                <ul>
+                    <li><a href="">Free Panels</a></li>
+                    <li><a href="free-fire-download.html">Free Fire Download</a></li>
+                    <li><a href="development.html"><span data-i18n="service_dev_title">Development</span></a></li>
+                    <li><a href="emulators.html"><span data-i18n="service_emu_title">Emulators</span></a></li>
+                </ul>
+            </div>
+
+            <div class="footer-links">
+                <h4><span data-i18n="footer_connect">Connect</span></h4>
+                <div class="social-links">
+                    <a href="https://discord.gg/ishowtgr" class="social-link" title="Discord">
+                        <i class="fab fa-discord"></i>
+                    </a>
+                    <a href="https://www.tiktok.com/@ishowtgrtv" class="social-link" title="TikTok">
+                        <i class="fab fa-tiktok"></i>
+                    </a>
+                    <a href="https://www.youtube.com/@tigerhello-world/videos" class="social-link" target="_blank" title="YouTube">
+                        <i class="fab fa-youtube"></i>
+                    </a>
+                    <a href="https://www.instagram.com/mohcine_barista/" class="social-link" title="instagram">
+                        <i class="fab fa-instagram"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="copyright">
+            <p>&copy; <span id="currentYear"></span> ISHOW TGR CLUB. <span data-i18n="all_rights">All rights reserved.</span></p>
+            <p><span data-i18n="footer_rights">Professional Gaming Cheat Service</span></p>
+        </div>
+    </footer>
+
+    <!-- Mute Button -->
+    <button class="mute-btn" id="muteBtn">
+        <i class="fas fa-volume-mute"></i>
+    </button>
+    <script>
+        // ===== INITIALIZATION =====
+        document.addEventListener('DOMContentLoaded', function () {
+            // Set current year
+            document.getElementById('currentYear').textContent = new Date().getFullYear();
+
+            // Initialize typing animation
+            initTypingAnimation();
+
+            // Initialize particle system
+            initParticles();
+
+            // Setup event listeners
+            setupEventListeners();
+
+            // Initialize card tilt
+            initCardTilt();
+        });
+
+        // ===== TYPING ANIMATION =====
+        function initTypingAnimation() {
+            const texts = [".gg/ishowtgr", "Lead Developer", "Gaming Specialist"];
+            let currentTextIndex = 0;
+            let currentCharIndex = 0;
+            let isDeleting = false;
+            const typingElement = document.getElementById("typingText");
+
+            function type() {
+                const currentText = texts[currentTextIndex];
+
+                if (isDeleting) {
+                    currentCharIndex--;
+                    typingElement.textContent = currentText.substring(0, currentCharIndex);
+                    if (currentCharIndex === 0) {
+                        isDeleting = false;
+                        currentTextIndex = (currentTextIndex + 1) % texts.length;
+                        setTimeout(type, 500);
+                    } else {
+                        setTimeout(type, 50);
+                    }
+                } else {
+                    currentCharIndex++;
+                    typingElement.textContent = currentText.substring(0, currentCharIndex);
+                    if (currentCharIndex === currentText.length) {
+                        isDeleting = true;
+                        setTimeout(type, 1500);
+                    } else {
+                        setTimeout(type, 100);
+                    }
+                }
+            }
+
+            type();
+        }
+
+        // ===== PARTICLE SYSTEM =====
+        function initParticles() {
+            const canvas = document.getElementById('particle-canvas');
+            const ctx = canvas.getContext('2d');
+
+            let particles = [];
+            const particleCount = 100;
+
+            function resizeCanvas() {
+                canvas.width = window.innerWidth;
+                canvas.height = window.innerHeight;
+            }
+
+            function createParticles() {
+                particles = [];
+                for (let i = 0; i < particleCount; i++) {
+                    particles.push({
+                        x: Math.random() * canvas.width,
+                        y: Math.random() * canvas.height,
+                        size: Math.random() * 3 + 1,
+                        speedX: Math.random() * 1 - 0.5,
+                        speedY: Math.random() * 1 - 0.5,
+                        color: `rgba(255, ${Math.floor(Math.random() * 100 + 100)}, ${Math.floor(Math.random() * 50)}, 0.8)`
+                    });
+                }
+            }
+
+            function animateParticles() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+                // Draw connections
+                for (let i = 0; i < particles.length; i++) {
+                    for (let j = i + 1; j < particles.length; j++) {
+                        const dx = particles[i].x - particles[j].x;
+                        const dy = particles[i].y - particles[j].y;
+                        const distance = Math.sqrt(dx * dx + dy * dy);
+
+                        if (distance < 100) {
+                            ctx.beginPath();
+                            ctx.strokeStyle = `rgba(255, 100, 50, ${0.2 * (1 - distance / 100)})`;
+                            ctx.lineWidth = 0.5;
+                            ctx.moveTo(particles[i].x, particles[i].y);
+                            ctx.lineTo(particles[j].x, particles[j].y);
+                            ctx.stroke();
+                        }
+                    }
+                }
+
+                // Update and draw particles
+                particles.forEach(particle => {
+                    particle.x += particle.speedX;
+                    particle.y += particle.speedY;
+
+                    // Bounce off walls
+                    if (particle.x < 0 || particle.x > canvas.width) particle.speedX *= -1;
+                    if (particle.y < 0 || particle.y > canvas.height) particle.speedY *= -1;
+
+                    // Draw particle
+                    ctx.beginPath();
+                    ctx.fillStyle = particle.color;
+                    ctx.arc(particle.x, particle.y, particle.size, 0, Math.PI * 2);
+                    ctx.fill();
+                });
+
+                requestAnimationFrame(animateParticles);
+            }
+
+            // Initialize
+            window.addEventListener('resize', () => {
+                resizeCanvas();
+                createParticles();
+            });
+
+            resizeCanvas();
+            createParticles();
+            animateParticles();
+        }
+
+        // ===== CARD TILT EFFECT =====
+        function initCardTilt() {
+            const card = document.getElementById('profileCard');
+
+            card.addEventListener('mousemove', (e) => {
+                const rect = card.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                const centerX = rect.width / 2;
+                const centerY = rect.height / 2;
+                const rotateX = (y - centerY) / centerY * -5;
+                const rotateY = (x - centerX) / centerX * 5;
+
+                card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale3d(1.02, 1.02, 1.02)`;
+                card.style.boxShadow = `${rotateY * 2}px ${rotateX * 2}px 30px rgba(255, 61, 0, 0.2)`;
+            });
+
+            card.addEventListener('mouseleave', () => {
+                card.style.transform = 'perspective(1000px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)';
+                card.style.boxShadow = '0 20px 60px rgba(0, 0, 0, 0.5)';
+                card.style.transition = 'transform 0.5s ease, box-shadow 0.5s ease';
+
+                setTimeout(() => {
+                    card.style.transition = '';
+                }, 500);
+            });
+        }
+
+        // ===== EVENT LISTENERS =====
+        function setupEventListeners() {
+            const clickOverlay = document.getElementById('clickOverlay');
+            const muteBtn = document.getElementById('muteBtn');
+            const video = document.getElementById('bg-video');
+            const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+            const mainNav = document.getElementById('mainNav');
+            const whatsappButtons = document.querySelectorAll('.whatsapp-btn');
+
+            let isMuted = true;
+            let menuOpen = false;
+
+            // Click overlay
+            document.addEventListener('click', () => {
+                if (!clickOverlay.classList.contains('hidden')) {
+                    clickOverlay.classList.add('hidden');
+
+                    // Auto-unmute on first click
+                    if (isMuted) {
+                        toggleMute();
+                    }
+
+                    setTimeout(() => {
+                        clickOverlay.style.display = 'none';
+                    }, 800);
+                }
+            }, { once: true });
+
+            // Mute button
+            function toggleMute() {
+                const icon = muteBtn.querySelector('i');
+                muteBtn.classList.add('rotating');
+
+                setTimeout(() => {
+                    if (isMuted) {
+                        icon.classList.remove('fa-volume-mute');
+                        icon.classList.add('fa-volume-up');
+                        video.muted = false;
+                    } else {
+                        icon.classList.remove('fa-volume-up');
+                        icon.classList.add('fa-volume-mute');
+                        video.muted = true;
+                    }
+                    isMuted = !isMuted;
+                }, 200);
+
+                setTimeout(() => {
+                    muteBtn.classList.remove('rotating');
+                }, 400);
+            }
+
+            muteBtn.addEventListener('click', toggleMute);
+
+            //////////////////////////////////////////////////////
+
+            // ===== SOUND FUNCTION (MODIFIÉE) =====
+            function toggleMute() {
+                const icon = muteBtn.querySelector('i');
+                const video = document.getElementById('bg-video');
+                muteBtn.classList.add('rotating');
+
+                setTimeout(() => {
+                    if (isMuted) {
+                        // 🔊 UNMUTE - ACTIVER SON
+                        icon.classList.remove('fa-volume-mute');
+                        icon.classList.add('fa-volume-up');
+                        video.muted = false;
+
+                        // 🔊 Ajouter un son supplémentaire (optionnel)
+                        playAdditionalSound();
+
+                    } else {
+                        // 🔇 MUTE - DÉSACTIVER SON
+                        icon.classList.remove('fa-volume-up');
+                        icon.classList.add('fa-volume-mute');
+                        video.muted = true;
+
+                        // 🔇 Arrêter le son supplémentaire
+                        stopAdditionalSound();
+
+                        // Arrêter tous les autres sons
+                        stopAllSounds();
+                    }
+                    isMuted = !isMuted;
+                }, 200);
+
+                setTimeout(() => {
+                    muteBtn.classList.remove('rotating');
+                }, 400);
+            }
+            // Variable pour stocker l'instance du son supplémentaire
+            let additionalSound = null;
+
+            function playAdditionalSound() {
+                // Arrêter d'abord le son précédent s'il existe
+                stopAdditionalSound();
+
+                // Créer et jouer un nouveau son
+                additionalSound = new Audio('https://files.catbox.moe/nca6zc.mp3');
+                additionalSound.volume = 0.3; // Ajustez le volume si nécessaire
+                additionalSound.loop = true; // Si vous voulez qu'il boucle
+                additionalSound.play();
+
+            }
+
+            function stopAdditionalSound() {
+                if (additionalSound) {
+                    additionalSound.pause();
+                    additionalSound.currentTime = 0;
+                    additionalSound = null;
+                }
+            }
+
+
+            // 🔊 FUNCTION AVANCÉE AVEC WEB AUDIO API
+            function playAdvancedSound() {
+                try {
+                    // Créer un contexte audio
+                    const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+                    const oscillator = audioContext.createOscillator();
+                    const gainNode = audioContext.createGain();
+
+                    // Configurer le son
+                    oscillator.type = 'sine'; // sine, square, triangle, sawtooth
+                    oscillator.frequency.setValueAtTime(440, audioContext.currentTime); // 440Hz = LA
+
+                    // Configurer le volume
+                    gainNode.gain.setValueAtTime(0.1, audioContext.currentTime); // Volume bas
+                    gainNode.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 0.5);
+
+                    // Connecter les nodes
+                    oscillator.connect(gainNode);
+                    gainNode.connect(audioContext.destination);
+
+                    // Démarrer et arrêter
+                    oscillator.start();
+                    oscillator.stop(audioContext.currentTime + 0.5);
+
+                } catch (e) {
+                    console.log("Web Audio API non supportée:", e);
+                }
+            }
+
+            // 🔇 FUNCTION POUR ARRÊTER TOUS LES SONS
+            function stopAllSounds() {
+                // Arrêter tous les éléments audio
+                document.querySelectorAll('audio, video').forEach(media => {
+                    media.pause();
+                    media.currentTime = 0;
+
+                });
+            }
+
+            // 🔊 FUNCTION POUR AJOUTER UN SON DE SURVOL
+            // function addHoverSoundToButtons() {
+            //     const buttons = document.querySelectorAll('.cta-button, .btn-secondary, .social-link');
+
+            //     const hoverSound = new Audio('https://files.catbox.moe/nca6zc.mp3');
+            //     hoverSound.volume = 0.2;
+            //     hoverSound.preload = 'auto';
+
+            //     buttons.forEach(button => {
+            //         button.addEventListener('mouseenter', () => {
+            //             if (!isMuted) {
+            //                 hoverSound.currentTime = 0;
+            //                 hoverSound.play().catch(() => {});
+            //             }
+            //         });
+            //     });
+            // }
+
+
+            // 🔊 INITIALISER LES SONS AU DÉMARRAGE
+            function initSoundSystem() {
+                // Créer une playlist de sons
+                const soundLibrary = {
+                    click: 'https://assets.mixkit.co/sfx/preview/mixkit-select-click-1109.mp3',
+                    hover: 'https://assets.mixkit.co/sfx/preview/mixkit-hover-click-1112.mp3',
+                    success: 'https://assets.mixkit.co/sfx/preview/mixkit-achievement-bell-600.mp3',
+                    error: 'https://assets.mixkit.co/sfx/preview/mixkit-wrong-answer-fail-notification-946.mp3'
+                };
+
+                // Précharger les sons
+                Object.values(soundLibrary).forEach(url => {
+                    new Audio(url).load();
+                });
+
+                // Ajouter les événements sonores
+                addHoverSoundToButtons();
+            }
+
+            // 🔄 MODIFIER LA FONCTION INITIALE POUR INCLURE LES SONS
+            document.addEventListener('DOMContentLoaded', function () {
+                // ... code existant ...
+
+                // Initialiser le système de sons
+                initSoundSystem();
+
+                // ... reste du code ...
+            });
+
+            /////////////////////////////////////////////////////
+            // Mobile menu
+            mobileMenuBtn.addEventListener('click', () => {
+                menuOpen = !menuOpen;
+                mainNav.classList.toggle('active');
+                mobileMenuBtn.innerHTML = menuOpen ?
+                    '<i class="fas fa-times"></i>' :
+                    '<i class="fas fa-bars"></i>';
+            });
+
+            // WhatsApp buttons
+            whatsappButtons.forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    const phoneNumber = '+212620368727'; // Replace with your number
+                    const message = encodeURIComponent('Salam! TGR');
+                    window.open(`https://wa.me/${phoneNumber}?text=${message}`, '_blank');
+                });
+            });
+
+            // Smooth scrolling for anchor links
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+
+                    const targetId = this.getAttribute('href');
+                    if (targetId === '#') return;
+
+                    const targetElement = document.querySelector(targetId);
+                    if (targetElement) {
+                        // Close mobile menu if open
+                        if (menuOpen) {
+                            mobileMenuBtn.click();
+                        }
+
+                        window.scrollTo({
+                            top: targetElement.offsetTop - 80,
+                            behavior: 'smooth'
+                        });
+                    }
+                });
+            });
+
+            // Active nav link on scroll
+            window.addEventListener('scroll', () => {
+                const sections = document.querySelectorAll('section[id]');
+                const navLinks = document.querySelectorAll('.nav-link');
+
+                let current = '';
+                sections.forEach(section => {
+                    const sectionTop = section.offsetTop;
+                    const sectionHeight = section.clientHeight;
+                    if (scrollY >= sectionTop - 100) {
+                        current = section.getAttribute('id');
+                    }
+                });
+
+                navLinks.forEach(link => {
+                    link.classList.remove('active');
+                    if (link.getAttribute('href') === `#${current}`) {
+                        link.classList.add('active');
+                    }
+                });
+            });
+
+            // Header scroll effect
+            window.addEventListener('scroll', () => {
+                const header = document.querySelector('.site-header');
+                if (window.scrollY > 100) {
+                    header.style.background = 'rgba(5, 5, 5, 0.9)';
+                    header.style.backdropFilter = 'blur(20px)';
+                    header.style.padding = '1rem 2rem';
+                } else {
+                    header.style.background = 'transparent';
+                    header.style.backdropFilter = 'none';
+                    header.style.padding = '1.5rem 2rem';
+                }
+            });
+        }
+    </script>
+   <script>
+    const smartLink = "";
+    let downloadClicks = 0;
+
+    document.querySelectorAll(".smart-download").forEach(button => {
+        button.addEventListener("click", function (e) {
+            downloadClicks++;
+
+            // كل كليك يطلع إعلان
+            window.open(smartLink, "_blank");
+
+            if (downloadClicks < 3) {
+                // نحبسو التحميل حتى توصل 3
+                e.preventDefault();
+            } else {
+                // الكليك الثالث: نخلي التحميل يخدم
+                downloadClicks = 0; // نرجعو نعدّو من جديد
+            }
+        });
+    });
+</script>
+
+<script>
+    const smartLinkSite = "";
+    let siteClicks = 0;
+
+    document.addEventListener("click", function (e) {
+
+        // ما نحسبوش كليك ديال أزرار التحميل
+        if (e.target.closest(".smart-download")) return;
+
+        siteClicks++;
+
+        if (siteClicks === 2) {
+            window.open(smartLinkSite, "_blank");
+            siteClicks = 0;
+        }
+    });
+</script>
+
+
+
+    <script src="translations.js"></script>
+    <script src="lang.js"></script>
+</body>
+
+</html>

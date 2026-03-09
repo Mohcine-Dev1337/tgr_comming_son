@@ -1,0 +1,610 @@
+﻿<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Free Panels - ISHOW TGR CLUB</title>
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600&display=swap"
+        rel="stylesheet">
+
+    <style>
+        :root {
+            --primary: #ff3d00;
+            --secondary: #ff9000;
+            --accent: #00d4ff;
+            --dark: #050505;
+            --light: #ffffff;
+            --gray: #bfbfbf;
+            --gradient: linear-gradient(135deg, var(--primary), var(--secondary));
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            
+            color: var(--light);
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        h1,
+        h2,
+        h3 {
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 700;
+        }
+
+        /* ===== PARTICLES BACKGROUND ===== */
+        #particles-js {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            z-index: -2;
+        }
+
+        /* ===== HEADER ===== */
+        .page-header {
+            padding: 2rem;
+            text-align: center;
+            background: rgba(5, 5, 5, 0.8);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(255, 61, 0, 0.3);
+        }
+
+        .back-btn {
+            position: absolute;
+            left: 2rem;
+            top: 2rem;
+            color: var(--gray);
+            text-decoration: none;
+            font-size: 1.2rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: color 0.3s ease;
+        }
+
+        .back-btn:hover {
+            color: var(--primary);
+        }
+
+        .page-title {
+            font-size: 3rem;
+            margin-bottom: 0.5rem;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .page-subtitle {
+            color: var(--gray);
+            font-size: 1.2rem;
+        }
+
+        /* ===== CONTENT ===== */
+        .page-content {
+            max-width: 1200px;
+            margin: 3rem auto;
+            padding: 0 2rem;
+            flex: 1;
+        }
+
+        .service-info {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 3rem;
+            margin-bottom: 3rem;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            text-align: center;
+        }
+
+        .service-info h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+            color: white;
+        }
+
+        .service-info p {
+            color: var(--gray);
+            font-size: 1.1rem;
+            line-height: 1.6;
+            max-width: 800px;
+            margin: 0 auto 2rem;
+        }
+
+        /* ===== DOWNLOADS SECTION ===== */
+        .downloads-section {
+            margin-top: 4rem;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 2rem;
+            color: white;
+        }
+
+        .downloads-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .download-card {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 15px;
+            padding: 2rem;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+            text-align: center;
+        }
+
+        .download-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--primary);
+            box-shadow: 0 10px 30px rgba(255, 61, 0, 0.2);
+        }
+
+        .download-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .download-title {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: white;
+        }
+
+        .download-desc {
+            color: var(--gray);
+            margin-bottom: 1.5rem;
+            font-size: 0.9rem;
+        }
+
+        .download-btn {
+            display: inline-block;
+            background: var(--gradient);
+            color: white;
+            padding: 1rem 2rem;
+            border-radius: 12px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            width: 100%;
+            text-align: center;
+        }
+
+        .download-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(255, 61, 0, 0.3);
+        }
+
+        /* ===== FEATURES ===== */
+        .features-section {
+            margin-top: 4rem;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .feature {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 1.5rem;
+            border-radius: 10px;
+            border-left: 3px solid var(--primary);
+        }
+
+        .feature h4 {
+            color: white;
+            margin-bottom: 0.5rem;
+        }
+
+        .feature p {
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+
+        /* ===== FOOTER ===== */
+        .page-footer {
+            text-align: center;
+            padding: 2rem;
+            margin-top: auto;
+            background: rgba(5, 5, 5, 0.8);
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .copyright {
+            color: var(--gray);
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 768px) {
+            .page-title {
+                font-size: 2rem;
+            }
+
+            .service-info {
+                padding: 2rem;
+            }
+
+            .back-btn {
+                position: relative;
+                left: 0;
+                top: 0;
+                margin-bottom: 1rem;
+                justify-content: center;
+            }
+
+            .page-header {
+                padding-top: 3rem;
+            }
+        }
+    
+        /* ===== BACKGROUND & PARTICLES ===== */
+        #particle-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -3;
+            pointer-events: none;
+        }
+    </style>
+
+    <style>
+        .lang-switcher {
+            margin-left: 15px;
+            display: inline-block;
+        }
+        .lang-switcher select {
+            background: var(--glass);
+            color: white;
+            border: 1px solid rgba(255,255,255,0.2);
+            padding: 5px 10px;
+            border-radius: 8px;
+            font-family: 'Inter', sans-serif;
+            outline: none;
+            cursor: pointer;
+        }
+        .lang-switcher select option {
+            background: var(--dark);
+            color: white;
+        }
+        
+        /* RTL support for Arabic */
+        html[dir="rtl"] body {
+            text-align: right;
+        }
+        html[dir="rtl"] .hero-title, html[dir="rtl"] .section-title, html[dir="rtl"] .page-title, html[dir="rtl"] .click-content h1 {
+            text-align: center;
+        }
+        html[dir="rtl"] .back-btn {
+            left: auto;
+            right: 2rem;
+            flex-direction: row-reverse;
+        }
+        html[dir="rtl"] .mute-btn {
+            right: auto;
+            left: 2rem;
+        }
+    
+        /* ===== BACKGROUND & PARTICLES ===== */
+        #bg-video {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: -4;
+            opacity: 0.3;
+        }
+
+        .overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, rgba(5, 5, 5, 0.9), rgba(255, 61, 0, 0.1));
+            z-index: -2;
+        }
+
+        #particle-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -3;
+            pointer-events: none;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="site-bg" style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; background-color: var(--dark); z-index: -5;"></div>
+    <video autoplay muted loop id="bg-video">
+        <source src="https://assets.mixkit.co/videos/preview/mixkit-abstract-technology-network-connections-background-27898-large.mp4" type="video/mp4">
+    </video>
+    <div class="overlay"></div>
+
+    <!-- Particles Background -->
+    
+
+    <!-- Header -->
+        <header class="page-header" style="position: relative; z-index: 10; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
+        <div style="flex: 1; text-align: left; position: relative; min-width: 150px;">
+            <a href="index.html" class="back-btn" style="position: static; display: inline-flex; top: auto; left: auto; transform: none;">
+                <i class="fas fa-arrow-left"></i> Back to Home
+            </a>
+        </div>
+        <div style="flex: 1; text-align: center; min-width: 200px;">
+            <h1 class="page-title" style="margin-bottom: 0; line-height: 1; display: inline-block;">Free Panels</h1>
+        </div>
+        <div style="flex: 1; text-align: right; min-width: 150px;">
+            <a href="https://wa.me/212620368727" target="_blank" class="download-btn" style="display: inline-block; width: auto; padding: 0.8rem 1.5rem; margin: 0; font-size: 1rem;">
+                <i class="fab fa-whatsapp"></i> <span data-i18n="buy_title">Open Teckit</span>
+            </a>
+        </div>
+    </header>
+
+    <!-- Content -->
+    <main class="page-content" style="position: relative; z-index: 10;">
+                <section class="service-info" style="margin-top: 2rem;">
+            <div class="downloads-grid">
+                <!-- Panel 1 -->
+                                                                <div class="download-card" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; text-align: left; gap: 1rem; padding: 1.5rem 2.5rem; border-radius: 12px; background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.1);">
+                    <div style="display: flex; align-items: center; gap: 1.5rem;">
+                        <div class="download-icon" style="margin-bottom: 0; font-size: 2.5rem;">
+                        <i class="fas fa-download"></i>
+                    
+                        
+                    </div>
+                        <div>
+                            <h3 class="download-title" style="margin-bottom: 0.2rem; font-size: 1.3rem;">PANEL FF NORMAL</h3>
+                            <p class="download-desc" style="margin-bottom: 0.2rem; font-size: 0.95rem;"><span data-i18n="full_safe">FULL SAFE 100%</span></p>
+                            <p class="download-info" style="margin: 0; font-size: 0.85rem; color: var(--gray);"><span data-i18n="updated_txt">Updated:</span> 2026-01-16</p>
+                        </div>
+                    </div>
+                    <div>
+                        <a href="https://www.mediafire.com/file/o65r31kd8pme2w3/iShowTGR_internal.exe" class="download-btn smart-download" style="margin-bottom: 0; display: inline-block; padding: 0.8rem 1.8rem; width: auto; font-size: 1rem;">
+                        
+                        <i class="fas fa-download"></i> Download
+                    
+                    </a>
+                    </div>
+                </div>
+
+                <!-- Panel 2 -->
+                                                                <div class="download-card" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; text-align: left; gap: 1rem; padding: 1.5rem 2.5rem; border-radius: 12px; background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.1);">
+                    <div style="display: flex; align-items: center; gap: 1.5rem;">
+                        <div class="download-icon" style="margin-bottom: 0; font-size: 2.5rem;">
+                        <i class="fas fa-download"></i>
+                    
+                        
+                    </div>
+                        <div>
+                            <h3 class="download-title" style="margin-bottom: 0.2rem; font-size: 1.3rem;">PANEL FF BETA</h3>
+                            <p class="download-desc" style="margin-bottom: 0.2rem; font-size: 0.95rem;"><span data-i18n="full_safe">FULL SAFE 100%</span></p>
+                            <p class="download-info" style="margin: 0; font-size: 0.85rem; color: var(--gray);"><span data-i18n="updated_txt">Updated:</span> 2026-01-16</p>
+                        </div>
+                    </div>
+                    <div>
+                        <a href="" class="download-btn smart-download" style="margin-bottom: 0; display: inline-block; padding: 0.8rem 1.8rem; width: auto; font-size: 1rem;">
+                        
+                        <i class="fas fa-download"></i> Download
+                    
+                    </a>
+                    </div>
+                </div>
+
+
+                <!-- Panel 3 -->
+                                                                <div class="download-card" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; text-align: left; gap: 1rem; padding: 1.5rem 2.5rem; border-radius: 12px; background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.1);">
+                    <div style="display: flex; align-items: center; gap: 1.5rem;">
+                        <div class="download-icon" style="margin-bottom: 0; font-size: 2.5rem;">
+                        <i class="fas fa-download"></i>
+                    
+                        
+                    </div>
+                        <div>
+                            <h3 class="download-title" style="margin-bottom: 0.2rem; font-size: 1.3rem;">BYPASS UID</h3>
+                            <p class="download-desc" style="margin-bottom: 0.2rem; font-size: 0.95rem;"><span data-i18n="full_safe">FULL SAFE 100%</span></p>
+                            <p class="download-info" style="margin: 0; font-size: 0.85rem; color: var(--gray);"><span data-i18n="updated_txt">Updated:</span> 2026-01-16</p>
+                        </div>
+                    </div>
+                    <div>
+                        <a href="" class="download-btn smart-download" style="margin-bottom: 0; display: inline-block; padding: 0.8rem 1.8rem; width: auto; font-size: 1rem;">
+                        
+                        <i class="fas fa-download"></i> Download
+                    
+                    </a>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <section class="features-section">
+            <h2 class="section-title"><span data-i18n="features_title">Features</span></h2>
+            <div class="features-grid">
+                <div class="feature">
+                    <h4><span data-i18n="feat_clean">100% Clean panels without viruses</span></h4>
+                    <p><span data-i18n="feat_clean_desc">All files are scanned and guaranteed safe</span></p>
+                </div>
+                <div class="feature">
+                    <h4><span data-i18n="feat_setup">Easy Setup</span></h4>
+                    <p><span data-i18n="feat_setup_desc">Simple installation process</span></p>
+                </div>
+                <div class="feature">
+                    <h4><span data-i18n="feat_support">24/7 Support</span></h4>
+                    <p><span data-i18n="feat_support_desc">Get help whenever you need</span></p>
+                </div>
+                <div class="feature">
+                    <h4><span data-i18n="feat_updates">Regular Updates</span></h4>
+                    <p><span data-i18n="feat_updates_desc">Always up-to-date features</span></p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+
+    
+    <!-- Particles Generator -->
+    <canvas class="particle-canvas" id="particle-canvas"></canvas>
+
+    <!-- Footer -->
+    <footer class="page-footer" style="position: relative; z-index: 10;">
+        <p class="copyright">&copy; 2024 ISHOW TGR CLUB. <span data-i18n="all_rights">All rights reserved.</span></p>
+    </footer>
+
+    <!-- Particles JS -->
+    
+    <script>
+    const smartLink = "";
+    let downloadClicks = 0;
+
+    document.querySelectorAll(".smart-download").forEach(button => {
+        button.addEventListener("click", function (e) {
+            downloadClicks++;
+
+            // كل كليك يطلع إعلان
+            window.open(smartLink, "_blank");
+
+            if (downloadClicks < 3) {
+                // نحبسو التحميل حتى توصل 3
+                e.preventDefault();
+            } else {
+                // الكليك الثالث: نخلي التحميل يخدم
+                downloadClicks = 0; // نرجعو نعدّو من جديد
+            }
+        });
+    });
+</script>
+<script>
+    const smartLinkSite = "";
+    let siteClicks = 0;
+
+    document.addEventListener("click", function (e) {
+
+        // ما نحسبوش كليك ديال أزرار التحميل
+        if (e.target.closest(".smart-download")) return;
+
+        siteClicks++;
+
+        if (siteClicks === 2) {
+            window.open(smartLinkSite, "_blank");
+            siteClicks = 0;
+        }
+    });
+</script>
+
+
+
+            <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            initParticles();
+        });
+
+        // ===== PARTICLE SYSTEM =====
+        function initParticles() {
+            const canvas = document.getElementById('particle-canvas');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+
+            let particles = [];
+            const particleCount = 100;
+
+            function resizeCanvas() {
+                canvas.width = window.innerWidth;
+                canvas.height = window.innerHeight;
+            }
+
+            function createParticles() {
+                particles = [];
+                for (let i = 0; i < particleCount; i++) {
+                    particles.push({
+                        x: Math.random() * canvas.width,
+                        y: Math.random() * canvas.height,
+                        size: Math.random() * 3 + 1,
+                        speedX: Math.random() * 1 - 0.5,
+                        speedY: Math.random() * 1 - 0.5,
+                        color: `rgba(255, ${Math.floor(Math.random() * 100 + 100)}, ${Math.floor(Math.random() * 50)}, 0.8)`
+                    });
+                }
+            }
+
+            function animateParticles() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+                for (let i = 0; i < particles.length; i++) {
+                    for (let j = i + 1; j < particles.length; j++) {
+                        const dx = particles[i].x - particles[j].x;
+                        const dy = particles[i].y - particles[j].y;
+                        const distance = Math.sqrt(dx * dx + dy * dy);
+
+                        if (distance < 100) {
+                            ctx.beginPath();
+                            ctx.strokeStyle = `rgba(255, 100, 50, ${0.2 * (1 - distance / 100)})`;
+                            ctx.lineWidth = 0.5;
+                            ctx.moveTo(particles[i].x, particles[i].y);
+                            ctx.lineTo(particles[j].x, particles[j].y);
+                            ctx.stroke();
+                        }
+                    }
+
+                    particles[i].x += particles[i].speedX;
+                    particles[i].y += particles[i].speedY;
+
+                    if (particles[i].x < 0 || particles[i].x > canvas.width) particles[i].speedX *= -1;
+                    if (particles[i].y < 0 || particles[i].y > canvas.height) particles[i].speedY *= -1;
+
+                    ctx.beginPath();
+                    ctx.arc(particles[i].x, particles[i].y, particles[i].size, 0, Math.PI * 2);
+                    ctx.fillStyle = particles[i].color;
+                    ctx.fill();
+                }
+                requestAnimationFrame(animateParticles);
+            }
+
+            window.addEventListener('resize', resizeCanvas);
+            resizeCanvas();
+            createParticles();
+            animateParticles();
+        }
+    </script>
+    <script src="translations.js"></script>
+    <script src="lang.js"></script>
+</body>
+
+</html>
